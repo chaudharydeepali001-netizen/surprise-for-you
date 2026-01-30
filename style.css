@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body, html {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  display: flex;
+  color: white;
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page 1 - Black + Heart */
+#page1 {
+  background: #000;
+  position: relative;
+}
+
+.heart {
+  font-size: 120px;
+  color: red;
+  cursor: pointer;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; }
+  50% { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; }
+  100% { text-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000; }
+}
+
+.tap-text {
+  margin-top: 20px;
+  font-size: 20px;
+  color: #fff;
+}
+
+/* Page 2 - Birthday Message */
+#page2 {
+  background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+  color: #333;
+  padding: 20px;
+}
+
+.birthday-pic {
+  width: 150px;
+  border-radius: 20%;
+  margin-bottom: 20px;
+}
+
+/* Page 3 - Locked content */
+#page3 {
+  background: black;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.locked {
+  filter: blur(1px);
+  pointer-events: none;
+  text-align: center;
+  color: white;
+}
+
+/* Button */
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background-color: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Floating Hearts */
+.heart-float {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-500px) rotate(360deg); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .heart { font-size: 80px; }
+  .tap-text { font-size: 16px; }
+  .birthday-pic { width: 120px; }
+}
